@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Learning Hub</title>
+<style>
+  :root {
+    --bg-dark: #0f172a;
+    --bg-light: #f8fafc;
+    --text-dark: #e2e8f0;
+    --text-light: #0f172a;
+    --accent: #38bdf8;
+    --card-bg: #1e293b;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-dark);
+    transition: 0.4s ease;
+  }
+
+  body.light {
+    background: var(--bg-light);
+    color: var(--text-light);
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card-bg);
+    padding: 14px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  header h1 { font-size: 20px; margin: 0; color: #38bdf8;}
+  .menu-btn {
+    background: none; border: none;
+    color: var(--accent); font-size: 26px; cursor: pointer;
+  }
+  .mode-btn {
+    background: var(--accent);
+    border: none; padding: 6px 12px;
+    border-radius: 8px; cursor: pointer;
+    color: #000; font-weight: 600;
+  }
+
+  /* Sidebar */
+  /* .sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    top: 60px; left: 0;
+    background: #0b1220;
+    overflow-x: hidden;
+    transition: 0.3s;
+    z-index: 998;
+    padding-top: 70px;
+  } */
+   .sidebar {
+  height: 85vh;               /* Full viewport height */
+  width: 0;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  background: #0b1220;
+  overflow-y: auto;            /* 🔥 Enables vertical scrolling */
+  overflow-x: hidden;
+  transition: 0.3s;
+  z-index: 998;
+  padding-top: 10px;
+  border-right: 1px solid #1e293b;
+  scrollbar-width: thin;       /* Firefox - thin scrollbar */
+  scrollbar-color: #1e293b #0b1220;
+}
+
+/* Optional: style scrollbar for Chrome/Edge/Safari */
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: #0b1220;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #1e293b;
+  border-radius: 10px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: #334155;
+}
+.sidebar-search {
+  position: sticky;
+  top: 0;
+  background: #0b1220;
+  padding: 10px 20px;
+  z-index: 2;
+}
+
+
+  .sidebar a {
+    padding: 12px 24px; display: block;
+    color: #cbd5e1; text-decoration: none;
+    font-size: 17px; border-bottom: 1px solid #1e293b;
+  }
+  .sidebar a:hover { background: #1e293b; color: var(--accent); }
+  .sidebar .closebtn {
+    position: absolute; top: 10px; right: 18px;
+    font-size: 32px; cursor: pointer; color: var(--accent);
+  }
+
+  /* Sidebar Search */
+  /* .sidebar-search {
+    padding: 10px 20px;
+  } */
+  .sidebar-search input {
+    width: 90%;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+  }
+
+  /* Overlay */
+  .overlay {
+    display: none; position: fixed;
+    inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 997;
+  }
+
+  .search-bar {
+    margin: 20px auto; text-align: center;
+  }
+  .search-bar input {
+    width: 90%; max-width: 400px;
+    padding: 10px; border-radius: 8px;
+    border: none; font-size: 16px;
+  }
+
+  main {
+    padding: 16px;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(3,7,18,0.6);
+    margin-bottom: 14px;
+    color: var(--text-dark);
+  }
+
+  body.light .card {
+    background: #f0f4f8;
+    color: var(--text-light);
+  }
+
+  .code-section {
+    display: none;
+    background: #020617;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-family: monospace;
+    color: #a5f3fc;
+    white-space: pre-wrap;
+  }
+
+  body.light .code-section {
+    background: #e0e7ff;
+    color: #1e293b;
+  }
+
+  .show-btn {
+    background: linear-gradient(90deg,#06b6d4,#3b82f6);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    opacity: 0.8;
+    font-size: 14px;
+  }
+  footer .social-links a {
+    margin: 0 10px;
+    font-size: 22px;
+    text-decoration: none;
+    color: var(--accent);
+    transition: 0.3s;
+  }
+  footer .social-links a:hover {
+    color: #fff;
+  }
+   /* Scroll to Top Button */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    #scrollTopBtn:hover {
+      background: #2563eb;
+      transform: scale(1.1);
+    }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+  <span class="closebtn" onclick="closeNav()">×</span>
+
+  <div class="sidebar-search">
+    <input type="text" id="sidebarSearch" placeholder="🔍 Search menu...">
+  </div>
+
+  <a href="#roadmap">🏠 Home</a>
+  <a href="#basics">🐍 Python Basics</a>
+  <a href="#data-types">⚙️ Data Types</a>
+  <a href="#control">🧩 Conditional & Loops</a>
+  <a href="#functions">🔧 Functions & Modules</a>
+  <a href="#oop">🧠 OOP Concepts</a>
+  <a href="#file-handling">📂 File Handling</a>
+  <a href="#exceptions">⚠️ Exceptions</a>
+  <a href="#advanced">🚀 Advanced Python</a>
+  <a href="#interview">💬 Interview Q&A</a>
+  <a href="#advanced">🚀 Advanced Python</a>
+  <a href="#interview">💬 Interview Q&A</a>
+  <a href="#advanced">🚀 Advanced Python</a>
+  <a href="#interview">💬 Interview Q&A</a>
+  <a href="#advanced">🚀 Advanced Python</a>
+  <a href="#interview">💬 Interview Q&A</a>
+  <a href="#advanced">🚀 Advanced Python</a>
+  <a href="#interview">💬 Interview Q&A</a>
+  <a href="#advanced">🚀 Advanced Python</a>
+  <a href="#interview">💬 Interview Q&A</a>
+  <a href="#advanced">🚀 Advanced Python</a>
+  <a href="#interview">💬 Interview Q&A</a>
+  <a href="#advanced">🚀 Advanced Python</a>
+  <a href="#interview">💬 Interview Q&A</a>
+  <a href="#advanced">🚀 Advanced Python</a>
+  <a href="#interview">💬 In</a>
+</div>
+
+<div id="overlay" class="overlay" onclick="closeNav()"></div>
+
+<header>
+  <button class="menu-btn" onclick="openNav()">☰</button>
+  <h1>Python Learning Hub</h1>
+  <button class="mode-btn" id="modeBtn">🌙 Night</button>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="🔍 Search Python topics or questions...">
+</div>
+
+<main id="contentList">
+
+  <!-- Roadmap -->
+  <div id="roadmap" class="card">
+    <h2>🐍 Python Learning Roadmap</h2>
+    <ul>
+      <li><a href="#basics">Python Basics</a></li>
+      <li><a href="#data-types">Data Types & Variables</a></li>
+      <li><a href="#control">Conditional & Loops</a></li>
+      <li><a href="#functions">Functions & Modules</a></li>
+      <li><a href="#oop">OOP Concepts</a></li>
+      <li><a href="#file-handling">File Handling</a></li>
+      <li><a href="#exceptions">Error Handling</a></li>
+      <li><a href="#advanced">Advanced Topics</a></li>
+      <li><a href="#interview">Interview Q&A</a></li>
+    </ul>
+  </div>
+
+  <!-- Basics -->
+  <div id="basics" class="card">
+    <h2>🐍 Python Basics</h2>
+    <p>Learn about installation, IDE setup, <code>print</code>, <code>input</code>, comments.</p>
+    <button class="show-btn" onclick="toggleCode(this)">📘 View Example</button>
+    <div class="code-section">
+print("Hello World")
+name = input("Enter your name: ")
+print("Welcome", name)
+# Comments in Python start with #
+    </div>
+  </div>
+
+  <div id="data-types" class="card">
+    <h2>⚙️ Data Types & Variables</h2>
+    <p>int, float, str, list, tuple, dict, set.</p>
+    <button class="show-btn" onclick="toggleCode(this)">📘 View Example</button>
+    <div class="code-section">
+x = 10
+y = 3.14
+name = "Pranab"
+nums = [1,2,3]
+info = {"age":23, "course":"MCA"}
+    </div>
+  </div>
+
+  <div id="control" class="card">
+    <h2>🧩 Conditional & Loops</h2>
+    <p>Use <code>if, elif, else</code> and loops <code>for, while</code>.</p>
+    <button class="show-btn" onclick="toggleCode(this)">📘 View Example</button>
+    <div class="code-section">
+x = 5
+if x > 0:
+    print("Positive")
+else:
+    print("Zero or Negative")
+
+for i in range(5):
+    print(i)
+    </div>
+  </div>
+
+  <div id="functions" class="card">
+    <h2>🔧 Functions & Modules</h2>
+    <p>Learn to define functions, use return, parameters, import modules.</p>
+    <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+    <div class="code-section">
+def greet(name):
+    return f"Hello {name}"
+
+print(greet("Pranab"))
+
+import math
+print(math.sqrt(16))
+    </div>
+  </div>
+
+  <div id="oop" class="card">
+    <h2>🧠 OOP Concepts</h2>
+    <p>Classes, Objects, Inheritance, Encapsulation, Polymorphism.</p>
+    <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+    <div class="code-section">
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def greet(self):
+        print(f"Hello, I am {self.name}")
+
+p = Person("Pranab")
+p.greet()
+    </div>
+  </div>
+
+  <div id="file-handling" class="card">
+    <h2>📂 File Handling</h2>
+    <p>Read/write files using <code>open(), read(), write()</code>.</p>
+    <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+    <div class="code-section">
+with open("test.txt", "w") as f:
+    f.write("Hello Python")
+
+with open("test.txt", "r") as f:
+    print(f.read())
+    </div>
+  </div>
+
+  <div id="exceptions" class="card">
+    <h2>⚠️ Error & Exception Handling</h2>
+    <p>Use <code>try, except, finally</code> to handle errors.</p>
+    <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+    <div class="code-section">
+try:
+    x = int("abc")
+except ValueError:
+    print("Invalid input!")
+finally:
+    print("End of program")
+    </div>
+  </div>
+
+  <div id="advanced" class="card">
+    <h2>🚀 Advanced Python</h2>
+    <ul>
+      <li>Decorators</li>
+      <li>Generators & Iterators</li>
+      <li>Context Managers</li>
+      <li>Lambda, map, filter, reduce</li>
+      <li>Regular Expressions</li>
+    </ul>
+  </div>
+
+  <div id="interview" class="card">
+    <h2>💬 Important Interview Questions</h2>
+    <ul>
+      <li>Difference between list and tuple</li>
+      <li>What are Python decorators?</li>
+      <li>Explain Python memory management</li>
+      <li>Difference between shallow and deep copy</li>
+      <li>Explain Python GIL</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  Developed by <b>Pranab Mahata</b> © 2025 Python Learning Hub
+  <div class="social-links">
+    <a href="https://github.com/yourusername" target="_blank">🐙</a>
+    <a href="https://facebook.com/yourprofile" target="_blank">📘</a>
+    <a href="https://youtube.com/yourchannel" target="_blank">▶️</a>
+    <a href="https://linkedin.com/in/yourprofile" target="_blank">💼</a>
+  </div>
+</footer>
+<button id="scrollTopBtn" title="Go to top">⬆</button>
+<script>
+
+
+const menuBtn = document.querySelector(".menu-btn");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const modeBtn = document.getElementById("modeBtn");
+const scrollBtn = document.getElementById("scrollTopBtn");
+function openNav() {
+  sidebar.style.width = "240px";
+  overlay.style.display = "block";
+  menuBtn.innerHTML = "<strong>&times;</strong>"; // change ☰ to ×
+  menuBtn.onclick = closeNav;
+}
+function closeNav() {
+  sidebar.style.width = "0";
+  overlay.style.display = "none";
+  menuBtn.textContent = "☰"; // change back to menu icon
+  menuBtn.onclick = openNav;
+}
+// Light/Dark mode toggle
+modeBtn.onclick = () => {
+  document.body.classList.toggle("light");
+  modeBtn.textContent = document.body.classList.contains("light")
+    ? "🌙 Night"
+    : "☀️ Light";
+};
+// Search filter (main content)
+document.getElementById("searchInput").addEventListener("input", function () {
+  const query = this.value.toLowerCase();
+  const cards = document.querySelectorAll(".card");
+  cards.forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
+  });
+});
+// Sidebar search filter
+document.getElementById("sidebarSearch").addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+  document.querySelectorAll("#sidebar a").forEach(link => {
+    link.style.display = link.textContent.toLowerCase().includes(query) ? "block" : "none";
+  });
+});
+// Close sidebar when clicking a link
+document.querySelectorAll("#sidebar a").forEach(link => {
+  link.addEventListener("click", () => {
+    closeNav();
+    const target = document.querySelector(link.getAttribute("href"));
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+  });
+});
+// Expandable code sections
+function toggleCode(btn) {
+  const section = btn.nextElementSibling;
+  section.style.display = section.style.display === "block" ? "none" : "block";
+  btn.textContent = section.style.display === "block" ? "🔽 Hide Code" : "📘 View Example";
+}
+// Scroll to top button visibility
+window.onscroll = function() {
+  if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200)
+    scrollBtn.style.display = "block";
+  else
+    scrollBtn.style.display = "none";
+};
+// Scroll to top on click
+scrollBtn.onclick = function() {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+};
+
+
+
+
+
+// function openNav() {
+//   document.getElementById("sidebar").style.width = "240px";
+//   document.getElementById("overlay").style.display = "block";
+// }
+// function closeNav() {
+//   document.getElementById("sidebar").style.width = "0";
+//   document.getElementById("overlay").style.display = "none";
+// }
+
+// Light/Dark mode
+// const modeBtn = document.getElementById("modeBtn");
+// modeBtn.onclick = () => {
+//   document.body.classList.toggle("light");
+//   modeBtn.textContent = document.body.classList.contains("light") ? "🌙 Night" : "☀️ Light";
+// };
+
+// Search filter (main content)
+// document.getElementById("searchInput").addEventListener("input", function () {
+//   const query = this.value.toLowerCase();
+//   const cards = document.querySelectorAll(".card");
+//   cards.forEach(card => {
+//     card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
+//   });
+// });
+
+// Sidebar search filter
+// document.getElementById("sidebarSearch").addEventListener("input", function() {
+//   const query = this.value.toLowerCase();
+//   document.querySelectorAll("#sidebar a").forEach(link => {
+//     if (!link.textContent.toLowerCase().includes(query)) link.style.display = "none";
+//     else link.style.display = "block";
+//   });
+// });
+
+// Close sidebar when clicking a link
+// document.querySelectorAll("#sidebar a").forEach(link => {
+//   link.addEventListener("click", () => {
+//     closeNav();
+//     const target = document.querySelector(link.getAttribute("href"));
+//     if (target) {
+//       target.scrollIntoView({ behavior: "smooth" });
+//     }
+//   });
+// });
+
+// Expandable code
+// function toggleCode(btn) {
+//   const section = btn.nextElementSibling;
+//   section.style.display = section.style.display === "block" ? "none" : "block";
+//   btn.textContent = section.style.display === "block" ? "🔽 Hide Code" : "📘 View Example";
+// }
+
+// Get top scrollable button
+    // const scrollBtn = document.getElementById("scrollTopBtn");
+    // Show button when scrolled down
+    // window.onscroll = function() {
+    //   if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+    //     scrollBtn.style.display = "block";
+    //   } else {
+    //     scrollBtn.style.display = "none";
+    //   }
+    // };
+    // // Scroll to top when clicked
+    // scrollBtn.onclick = function() {
+    //   window.scrollTo({top: 0, behavior: 'smooth'});
+    // };
+
+</script>
+
+</body>
+</html>
