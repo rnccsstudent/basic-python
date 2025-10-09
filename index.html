@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Python Learning Hub</title>
 <style>
+  html {
+  scroll-padding-top: 80px; /* Adjust this value to match your fixed header height */
+  scroll-behavior: smooth;  /* Optional: for smooth scrolling */
+}
+
   :root {
     --bg-dark: #0f172a;
     --bg-light: #f8fafc;
@@ -224,13 +229,48 @@
       background: #2563eb;
       transform: scale(1.1);
     }
+  #roadmap a {
+    color: #38bdf8; /* Default link color (blue) */
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+    position: relative;
+  }
+
+  #roadmap a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    display: block;
+    margin-top: 4px;
+    right: 0;
+    background: #007BFF;
+    transition: width 0.3s ease;
+    -webkit-transition: width 0.3s ease;
+  }
+
+  #roadmap a:hover {
+    color: #0056b3; /* Darker blue on hover */
+  }
+
+  #roadmap a:hover::after {
+    width: 100%;
+    left: 0;
+    background: #0056b3;
+  }
+
+  /* Optional: style list items */
+  #roadmap ul li {
+    margin: 10px 0;
+  }
 </style>
 </head>
 <body>
 
 <!-- Sidebar -->
 <div id="sidebar" class="sidebar">
-  <span class="closebtn" onclick="closeNav()">×</span>
+  <!-- <span class="closebtn" onclick="closeNav()">×</span> -->
 
   <div class="sidebar-search">
     <input type="text" id="sidebarSearch" placeholder="🔍 Search menu...">
@@ -246,7 +286,7 @@
   <a href="#exceptions">⚠️ Exceptions</a>
   <a href="#advanced">🚀 Advanced Python</a>
   <a href="#interview">💬 Interview Q&A</a>
-  <a href="#advanced">🚀 Advanced Python</a>
+  <!-- <a href="#advanced">🚀 Advanced Python</a>
   <a href="#interview">💬 Interview Q&A</a>
   <a href="#advanced">🚀 Advanced Python</a>
   <a href="#interview">💬 Interview Q&A</a>
@@ -261,7 +301,7 @@
   <a href="#advanced">🚀 Advanced Python</a>
   <a href="#interview">💬 Interview Q&A</a>
   <a href="#advanced">🚀 Advanced Python</a>
-  <a href="#interview">💬 In</a>
+  <a href="#interview">💬 In</a> -->
 </div>
 
 <div id="overlay" class="overlay" onclick="closeNav()"></div>
@@ -284,13 +324,38 @@
     <ul>
       <li><a href="#basics">Python Basics</a></li>
       <li><a href="#data-types">Data Types & Variables</a></li>
+      <li><a href="#list-tuple">List & Tuple</a></li>
+      <li><a href="#dictionary">Dictionary in Python</a>
+      <li><a href="#comprehension">List-Comprehension</a>
       <li><a href="#control">Conditional & Loops</a></li>
       <li><a href="#functions">Functions & Modules</a></li>
       <li><a href="#oop">OOP Concepts</a></li>
       <li><a href="#file-handling">File Handling</a></li>
       <li><a href="#exceptions">Error Handling</a></li>
+      <li><a href="#libraries">Popular Python Libraries</a></li>
       <li><a href="#advanced">Advanced Topics</a></li>
       <li><a href="#interview">Interview Q&A</a></li>
+    </ul>
+  </div>
+
+  <div id="roadmap" class="card">
+    <h2> 📘 Python Basics Programming</h2>
+    <ul>
+      <li><a href="#reverse-string">🔁 Reverse a String</a></li>
+      <li><a href="#fibonacci">🧮 Fibonacci Series</a></li>
+      <li><a href="#factorial">⚙️ Factorial of a Number</a></li>
+      <li><a href="#palindrome">🔤 Check Palindrome</a></li>
+      <li><a href="#prime">🔢 Check Prime Number</a></li>
+      <li><a href="#largest">🏆 Largest Number in a List</a></li>
+      <li><a href="#sum-list">➕ Sum of List Elements</a></li>
+      <li><a href="#even-odd">⚖️ Even or Odd</a></li>
+      <li><a href="#sort-list">🗂️ Sort a List</a></li>
+      <li><a href="#count-vowels">🔡 Count Vowels in String</a></li>
+      <li><a href="#swap">🔄 Swap Two Variables</a></li>
+      <li><a href="#armstrong">💎 Armstrong Number</a></li>
+      <li><a href="#unique-elements">🌈 Unique Elements from List</a></li>
+      <li><a href="#string-words">📜 Count Words in a String</a></li>
+      <li><a href="#reverse-list">🔙 Reverse a List</a></li>
     </ul>
   </div>
 
@@ -394,7 +459,441 @@ finally:
     print("End of program")
     </div>
   </div>
+  <div id="python-intro" class="card">
+  <h2>🐍 What is Python?</h2>
+  <p>Python is a high-level, interpreted, and object-oriented language known for its simplicity and readability.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+print("Hello, Python!")
+  </div>
+</div>
 
+<div id="features" class="card">
+  <h2>⭐ Key Features of Python</h2>
+  <p>Easy to learn, interpreted, object-oriented, dynamically typed, and cross-platform language.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+features = ["Easy", "Interpreted", "Object-Oriented", "Dynamic Typing"]
+for f in features:
+    print(f)
+  </div>
+</div>
+
+<div id="list-tuple" class="card">
+  <h2>📦 Difference Between List and Tuple</h2>
+  <p>Lists are mutable, tuples are immutable.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+my_list = [1, 2, 3]
+my_tuple = (1, 2, 3)
+my_list.append(4)
+# my_tuple.append(4) ❌ (Error: Tuples are immutable)
+print(my_list)
+  </div>
+</div>
+
+<div id="datatypes" class="card">
+  <h2>🔢 Python Data Types</h2>
+  <p>Common data types: int, float, str, bool, list, tuple, set, dict.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+x = 10       # int
+y = 10.5     # float
+name = "Pranab"  # str
+is_active = True # bool
+  </div>
+</div>
+
+<div id="dictionary" class="card">
+  <h2>📖 Dictionary in Python</h2>
+  <p>Stores data in key-value pairs.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+student = {"name": "Pranab", "age": 23, "course": "MCA"}
+print(student["name"])
+  </div>
+</div>
+
+<div id="comparison" class="card">
+  <h2>⚖️ Difference Between == and is</h2>
+  <p><code>==</code> compares values, <code>is</code> compares memory addresses.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+a = [1, 2, 3]
+b = [1, 2, 3]
+print(a == b)  # True
+print(a is b)  # False
+  </div>
+</div>
+
+<div id="indentation" class="card">
+  <h2>➡️ Indentation in Python</h2>
+  <p>Indentation defines the block of code instead of curly braces.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+if True:
+    print("Correct indentation")
+  </div>
+</div>
+
+<div id="functions" class="card">
+  <h2>🧩 Functions in Python</h2>
+  <p>Reusable block of code to perform a specific task.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+def greet(name):
+    return "Hello " + name
+
+print(greet("Pranab"))
+  </div>
+</div>
+
+<div id="variables" class="card">
+  <h2>🌍 Local vs Global Variables</h2>
+  <p>Local variables are inside functions; global ones are outside and accessible everywhere.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+x = 10  # global
+
+def show():
+    x = 5  # local
+    print(x)
+
+show()
+print(x)
+  </div>
+</div>
+
+<div id="modules" class="card">
+  <h2>📦 Modules & Packages</h2>
+  <p>Modules are Python files, packages are folders containing modules with <code>__init__.py</code>.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+import math
+print(math.sqrt(16))
+  </div>
+</div>
+
+<div id="append-extend" class="card">
+  <h2>➕ append() vs extend()</h2>
+  <p><code>append()</code> adds an item, <code>extend()</code> adds multiple items.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+a = [1, 2]
+a.append([3, 4])
+a.extend([5, 6])
+print(a)
+  </div>
+</div>
+
+<div id="self" class="card">
+  <h2>👤 What is self in Python?</h2>
+  <p><code>self</code> represents the instance of a class used to access variables and methods.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+s = Student("Pranab")
+print(s.name)
+  </div>
+</div>
+
+<div id="init" class="card">
+  <h2>🏗️ __init__ Method</h2>
+  <p>Called automatically when a new object is created (constructor).</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+class Car:
+    def __init__(self, brand):
+        print(f"{brand} created!")
+
+c = Car("Tesla")
+  </div>
+</div>
+
+<div id="lambda" class="card">
+  <h2>⚡ Lambda Function</h2>
+  <p>A small anonymous function used for short operations.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+add = lambda a, b: a + b
+print(add(3, 5))
+  </div>
+</div>
+
+<div id="comprehension" class="card">
+  <h2>🧮 List Comprehension</h2>
+  <p>Quick way to create lists in one line.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+squares = [x**2 for x in range(5)]
+print(squares)
+  </div>
+</div>
+
+<div id="decorators" class="card">
+  <h2>🎨 Decorators</h2>
+  <p>Used to modify the behavior of a function without changing its code.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+def decorator(func):
+    def wrapper():
+        print("Before")
+        func()
+        print("After")
+    return wrapper
+
+@decorator
+def say_hello():
+    print("Hello!")
+
+say_hello()
+  </div>
+</div>
+
+<div id="copy" class="card">
+  <h2>🧬 Deep Copy vs Shallow Copy</h2>
+  <p>Shallow copies references; deep copy duplicates the entire object.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+import copy
+a = [[1, 2], [3, 4]]
+b = copy.deepcopy(a)
+a[0][0] = 99
+print(a, b)
+  </div>
+</div>
+
+<div id="generators" class="card">
+  <h2>🔁 Iterators & Generators</h2>
+  <p>Generators use <code>yield</code> to produce a sequence of values.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+def gen():
+    for i in range(3):
+        yield i
+
+for value in gen():
+    print(value)
+  </div>
+</div>
+
+<div id="exceptions" class="card">
+  <h2>⚠️ Error & Exception Handling</h2>
+  <p>Use <code>try, except, finally</code> to handle errors safely.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+try:
+    x = int("abc")
+except ValueError:
+    print("Invalid input!")
+finally:
+    print("End of program")
+  </div>
+</div>
+
+<div id="libraries" class="card">
+  <h2>📚 Popular Python Libraries</h2>
+  <p>Used in various domains: Data Science, AI, Web, Automation, etc.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+# Data Science: pandas, numpy
+# AI/ML: tensorflow, sklearn
+# Web: flask, django
+# Automation: selenium, pyautogui
+  </div>
+</div>
+
+<div id="reverse-string" class="card">
+  <h2>🔁 Reverse a String</h2>
+  <p>Reverse a given string using slicing.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+text = "Python"
+reversed_text = text[::-1]
+print("Reversed String:", reversed_text)
+  </div>
+</div>
+
+<div id="fibonacci" class="card">
+  <h2>🧮 Fibonacci Series</h2>
+  <p>Print Fibonacci series up to a given number.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+n = 10
+a, b = 0, 1
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+  </div>
+</div>
+
+<div id="factorial" class="card">
+  <h2>⚙️ Factorial of a Number</h2>
+  <p>Find factorial using recursion.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+def factorial(n):
+    return 1 if n == 0 else n * factorial(n - 1)
+
+print(factorial(5))  # Output: 120
+  </div>
+</div>
+
+<div id="palindrome" class="card">
+  <h2>🔤 Check Palindrome</h2>
+  <p>Check whether a string is palindrome or not.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+text = "madam"
+if text == text[::-1]:
+    print("Palindrome")
+else:
+    print("Not Palindrome")
+  </div>
+</div>
+
+<div id="prime" class="card">
+  <h2>🔢 Check Prime Number</h2>
+  <p>Check if a number is prime.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+num = 7
+if num > 1:
+    for i in range(2, num):
+        if num % i == 0:
+            print("Not Prime")
+            break
+    else:
+        print("Prime Number")
+  </div>
+</div>
+
+<div id="largest" class="card">
+  <h2>🏆 Largest Number in a List</h2>
+  <p>Find the largest number using <code>max()</code> function.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+numbers = [3, 7, 2, 9, 5]
+print("Largest Number:", max(numbers))
+  </div>
+</div>
+
+<div id="sum-list" class="card">
+  <h2>➕ Sum of List Elements</h2>
+  <p>Calculate the sum of elements in a list.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+numbers = [10, 20, 30, 40]
+print("Sum:", sum(numbers))
+  </div>
+</div>
+
+<div id="even-odd" class="card">
+  <h2>⚖️ Even or Odd</h2>
+  <p>Check whether a number is even or odd.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+num = 11
+if num % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+  </div>
+</div>
+
+<div id="sort-list" class="card">
+  <h2>🗂️ Sort a List</h2>
+  <p>Sort a list in ascending and descending order.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+numbers = [5, 3, 8, 1, 2]
+numbers.sort()
+print("Ascending:", numbers)
+numbers.sort(reverse=True)
+print("Descending:", numbers)
+  </div>
+</div>
+
+<div id="count-vowels" class="card">
+  <h2>🔡 Count Vowels in String</h2>
+  <p>Count how many vowels are in a string.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+text = "Python Programming"
+vowels = "aeiouAEIOU"
+count = sum(1 for ch in text if ch in vowels)
+print("Vowel Count:", count)
+  </div>
+</div>
+
+<div id="swap" class="card">
+  <h2>🔄 Swap Two Variables</h2>
+  <p>Swap two variables without using a third variable.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+a, b = 10, 20
+a, b = b, a
+print("a =", a, "b =", b)
+  </div>
+</div>
+
+<div id="armstrong" class="card">
+  <h2>💎 Armstrong Number</h2>
+  <p>Check if a number is an Armstrong number (sum of cubes of its digits equals the number).</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+num = 153
+sum_val = 0
+temp = num
+while temp > 0:
+    digit = temp % 10
+    sum_val += digit ** 3
+    temp //= 10
+
+if num == sum_val:
+    print("Armstrong Number")
+else:
+    print("Not Armstrong")
+  </div>
+</div>
+
+<div id="unique-elements" class="card">
+  <h2>🌈 Unique Elements from List</h2>
+  <p>Remove duplicates using <code>set()</code>.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+numbers = [1, 2, 2, 3, 4, 4, 5]
+unique = list(set(numbers))
+print(unique)
+  </div>
+</div>
+
+<div id="string-words" class="card">
+  <h2>📜 Count Words in a String</h2>
+  <p>Count total words using <code>split()</code>.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+text = "Python is fun to learn"
+word_count = len(text.split())
+print("Word Count:", word_count)
+  </div>
+</div>
+
+<div id="reverse-list" class="card">
+  <h2>🔙 Reverse a List</h2>
+  <p>Reverse a list using slicing or built-in function.</p>
+  <button class="show-btn" onclick="toggleCode(this)">📘 Example Code</button>
+  <div class="code-section">
+numbers = [1, 2, 3, 4, 5]
+print("Reversed List:", numbers[::-1])
+# or
+numbers.reverse()
+print("After reverse():", numbers)
+  </div>
+</div>
   <div id="advanced" class="card">
     <h2>🚀 Advanced Python</h2>
     <ul>
@@ -497,76 +996,6 @@ scrollBtn.onclick = function() {
   window.scrollTo({top: 0, behavior: 'smooth'});
 };
 
-
-
-
-
-// function openNav() {
-//   document.getElementById("sidebar").style.width = "240px";
-//   document.getElementById("overlay").style.display = "block";
-// }
-// function closeNav() {
-//   document.getElementById("sidebar").style.width = "0";
-//   document.getElementById("overlay").style.display = "none";
-// }
-
-// Light/Dark mode
-// const modeBtn = document.getElementById("modeBtn");
-// modeBtn.onclick = () => {
-//   document.body.classList.toggle("light");
-//   modeBtn.textContent = document.body.classList.contains("light") ? "🌙 Night" : "☀️ Light";
-// };
-
-// Search filter (main content)
-// document.getElementById("searchInput").addEventListener("input", function () {
-//   const query = this.value.toLowerCase();
-//   const cards = document.querySelectorAll(".card");
-//   cards.forEach(card => {
-//     card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
-//   });
-// });
-
-// Sidebar search filter
-// document.getElementById("sidebarSearch").addEventListener("input", function() {
-//   const query = this.value.toLowerCase();
-//   document.querySelectorAll("#sidebar a").forEach(link => {
-//     if (!link.textContent.toLowerCase().includes(query)) link.style.display = "none";
-//     else link.style.display = "block";
-//   });
-// });
-
-// Close sidebar when clicking a link
-// document.querySelectorAll("#sidebar a").forEach(link => {
-//   link.addEventListener("click", () => {
-//     closeNav();
-//     const target = document.querySelector(link.getAttribute("href"));
-//     if (target) {
-//       target.scrollIntoView({ behavior: "smooth" });
-//     }
-//   });
-// });
-
-// Expandable code
-// function toggleCode(btn) {
-//   const section = btn.nextElementSibling;
-//   section.style.display = section.style.display === "block" ? "none" : "block";
-//   btn.textContent = section.style.display === "block" ? "🔽 Hide Code" : "📘 View Example";
-// }
-
-// Get top scrollable button
-    // const scrollBtn = document.getElementById("scrollTopBtn");
-    // Show button when scrolled down
-    // window.onscroll = function() {
-    //   if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-    //     scrollBtn.style.display = "block";
-    //   } else {
-    //     scrollBtn.style.display = "none";
-    //   }
-    // };
-    // // Scroll to top when clicked
-    // scrollBtn.onclick = function() {
-    //   window.scrollTo({top: 0, behavior: 'smooth'});
-    // };
 
 </script>
 
